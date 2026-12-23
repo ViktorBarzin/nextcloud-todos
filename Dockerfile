@@ -1,4 +1,4 @@
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS build
 ENV POETRY_VERSION=1.8.4 PIP_NO_CACHE_DIR=1
 RUN pip install "poetry==$POETRY_VERSION"
 WORKDIR /app
@@ -10,7 +10,7 @@ COPY alembic.ini ./alembic.ini
 COPY openclaw-plugin ./openclaw-plugin
 RUN poetry install --only main
 
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
 RUN useradd -u 10001 -m app
 WORKDIR /app
 COPY --from=build /app /app
